@@ -10,7 +10,7 @@ const config = require(__dirname + '/../db/config.json')[env];
 const mongoose = require('mongoose');
 mongoose.Promise = global.Promise;
 const connectionStr = 'mongodb://' + config.host + ':27017/' + config.database;
-mongoose.connect(connectionStr, { useMongoClient: true });
+mongoose.connect(connectionStr);
 
 let db = mongoose.connection;
 db.log = (message, level = "INFO") => {
