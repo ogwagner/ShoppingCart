@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Order received - unpaid</title>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="public/assets/order.css" type="text/css" media="screen" />
+</head>
+<body>
+  <section id="content" class="container">
+    <p>
+      The customer was instructed to send <em><%- cart.totals[cart.preferredCurrency].formattedTotal %> <%- cart.preferredCurrency %></em> to <em><%- wallet.address %></em>.
+    </p>
+    <hr>
+    <h3>
+      The order:
+    </h3>
+    <table class="cart-table">
+      <tbody>
+        <% cart.items.forEach(function(product) { %>
+          <tr>
+            <td class="product-thumb">
+              <img src="cid:<%= product.image %>" class="img-thumbnail img-responsive">
+            </td>
+            <td>
+              <%- product.name %>
+              <% if (product.option) { %>
+                - <%- product.option %>
+              <% } %>
+            </td>
+            <td>
+              <%= product.prices[cart.preferredCurrency].formattedPrice %>
+            </td>
+          </tr>
+        <% }); %>
+        <tr class="info">
+          <td colspan="5" class="text-right">
+            Total: <%= cart.totals[cart.preferredCurrency].formattedTotal %> <%= cart.preferredCurrency %>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <hr>
+
+    <div class="shipping-info">
+      <header>
+        Shipping details:
+      </header>
+      <section>
+        <div class='recipient'><%- cart.order.recipient %></div>
+        <div class='street'><%- cart.order.street %></div>
+        <span class='city'><%- cart.order.city %></span>
+        <span class='province'><%- cart.order.province %></span>
+        <div class='country'><%- cart.order.country %></div>
+        <div class='postcode'><%- cart.order.postcode %></div>
+      </section>
+      <footer>
+        <div class='email'>
+          Once payment is received, send confirmation and a tracking number to <%- cart.order.email %>
+        </div>
+      </footer>
+    </div>
+  </section>
+</body>
+</html>

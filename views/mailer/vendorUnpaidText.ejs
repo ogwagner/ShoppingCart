@@ -1,0 +1,21 @@
+The customer was instructed to send <%- cart.totals[cart.preferredCurrency].formattedTotal %> <%- cart.preferredCurrency %> to <%- wallet.address %>.
+
+--------------------------------
+
+<% cart.items.forEach((item, i) => { %> 
+  <%- i + 1 %>. <%- item.name %><%= item.option ? ` - ${item.option}` : '' %>, <%- item.prices[cart.preferredCurrency].formattedPrice %>
+<% }); %>
+
+------
+TOTAL: <%- cart.totals[cart.preferredCurrency].formattedTotal %> <%- cart.preferredCurrency %>
+--------------------------------
+
+Shipping details:
+
+  <%- cart.order.recipient %>
+  <%- cart.order.street %>
+  <%- cart.order.city %> <%- cart.order.province %>
+  <%- cart.order.country %>
+  <%- cart.order.postcode %>
+
+Once payment is received, send confirmation and a tracking number to <%- cart.order.email %>
